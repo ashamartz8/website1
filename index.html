@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WatchTower | Founder Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Geist:wght@300;400;500;600;700;900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg:       #F9F9F7;
+      --white:    #FFFFFF;
+      --ink:      #0D0D0D;
+      --ink2:     #555550;
+      --ink3:     #9B9B95;
+      --rule:     #E4E4DF;
+      --rule2:    #CCCCC6;
+
+      --lime:     #C8F135;
+      --lime-dk:  #8FB800;
+      --blue:     #1A56FF;
+      --blue-faint: #EEF2FF;
+      --orange:   #FF5C1A;
+      --orange-faint: #FFF0EB;
+      --green:    #00A878;
+      --green-faint: #E5F7F3;
+      --red:      #E8273A;
+      --red-faint: #FDEDF0;
+      --yellow:   #F5B800;
+      --yellow-faint: #FFF8E5;
+
+      --font:  'Geist', system-ui, sans-serif;
+      --serif: 'DM Serif Display', Georgia, serif;
+      --mono:  'Geist Mono', monospace;
+
+      --border: 1.5px solid var(--ink);
+    }
+
+    body {
+      background: var(--bg);
+      font-family: var(--font);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* ─── HEADER ─── */
+    .header {
+      background: var(--ink);
+      color: var(--white);
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: stretch;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .h-brand {
+      display: flex; align-items: center; gap: 12px;
+      padding: 0 28px;
+      border-right: 1.5px solid rgba(255,255,255,0.12);
+    }
+    .h-logo {
+      width: 38px; height: 38px;
+      background: var(--lime);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; color: var(--ink);
+      font-weight: 900; flex-shrink: 0;
+    }
+    .h-wordmark {
+      font-size: 16px; font-weight: 900;
+      letter-spacing: 1px; color: #fff;
+      text-transform: uppercase;
+    }
+    .h-wordmark em { color: var(--lime); font-style: normal; }
+
+    .h-nav {
+      display: flex; align-items: stretch;
+      padding: 0 16px;
+    }
+    .hn-item {
+      display: flex; align-items: center;
+      padding: 0 16px;
+      font-size: 12.5px; font-weight: 500;
+      color: rgba(255,255,255,0.5);
+      cursor: pointer;
+      border-right: 1px solid rgba(255,255,255,0.07);
+      transition: color .15s;
+    }
+    .hn-item:hover { color: rgba(255,255,255,0.9); }
+    .hn-item.active {
+      color: var(--lime);
+      font-weight: 700;
+    }
+
+    .h-right {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px 24px;
+      border-left: 1.5px solid rgba(255,255,255,0.12);
+    }
+    .h-score {
+      font-family: var(--mono);
+      font-size: 12px; font-weight: 500;
+      color: var(--lime);
+      border: 1px solid rgba(200,241,53,0.35);
+      padding: 5px 12px;
+      border-radius: 4px;
+    }
+    .h-live {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 11px; color: rgba(255,255,255,0.4);
+      font-family: var(--mono);
+    }
+    .h-pulse { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); animation: blink 1.8s ease infinite; }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }
+    .h-avatar {
+      width: 34px; height: 34px; border-radius: 50%;
+      background: var(--lime); color: var(--ink);
+      font-size: 12px; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* ─── TICKER TAPE ─── */
+    .ticker {
+      background: var(--lime);
+      overflow: hidden;
+      height: 32px;
+      display: flex; align-items: center;
+      border-bottom: var(--border);
+    }
+    .ticker-inner {
+      display: flex; gap: 0;
+      white-space: nowrap;
+      animation: scroll 28s linear infinite;
+    }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .tick-item {
+      font-family: var(--mono);
+      font-size: 11px; font-weight: 500;
+      color: var(--ink);
+      padding: 0 24px;
+      border-right: 1px solid rgba(0,0,0,0.15);
+    }
+    .tick-item span { font-weight: 700; }
+
+    /* ─── PAGE ─── */
+    .page {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    /* ─── PAGE TITLE ROW ─── */
+    .title-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding: 36px 40px 24px;
+      border-bottom: var(--border);
+      gap: 20px;
+    }
+    .title-serif {
+      font-family: var(--serif);
+      font-size: 52px;
+      line-height: 1;
+      letter-spacing: -1px;
+      color: var(--ink);
+    }
+    .title-serif em { color: var(--blue); font-style: italic; }
+    .title-sub { font-size: 13px; color: var(--ink3); margin-top: 6px; font-family: var(--mono); }
+    .title-meta {
+      text-align: right;
+    }
+    .title-date { font-size: 11px; font-family: var(--mono); color: var(--ink3); }
+    .title-issue { font-size: 10px; font-family: var(--mono); color: var(--ink3); margin-top: 2px; }
+
+    /* ─── SCORE STRIP ─── */
+    .score-strip {
+      display: grid;
+      grid-template-columns: 260px repeat(4, 1fr);
+      border-bottom: var(--border);
+    }
+
+    .score-cell {
+      background: var(--ink);
+      padding: 28px 24px;
+      display: flex; flex-direction: column;
+      align-items: flex-start; justify-content: space-between;
+      border-right: var(--border);
+      gap: 12px;
+    }
+    .sc-label {
+      font-family: var(--mono); font-size: 9px;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .sc-num {
+      font-family: var(--serif); font-size: 72px;
+      line-height: 1; color: var(--lime);
+    }
+    .sc-ring { position: relative; }
+    .sc-delta { font-size: 13px; color: var(--lime); font-weight: 600; }
+    .sc-sub { font-size: 11px; color: rgba(255,255,255,0.35); font-family: var(--mono); }
+
+    .kpi-cell {
+      padding: 24px 24px 20px;
+      border-right: var(--border);
+      display: flex; flex-direction: column; justify-content: space-between;
+      min-height: 160px;
+      cursor: default;
+      transition: background .15s;
+    }
+    .kpi-cell:last-child { border-right: none; }
+    .kpi-cell:hover { background: var(--white); }
+    .kc-src {
+      font-family: var(--mono); font-size: 8.5px;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--ink3);
+    }
+    .kc-val {
+      font-family: var(--serif); font-size: 42px;
+      line-height: 1; letter-spacing: -1px;
+      color: var(--ink); margin: 8px 0 4px;
+    }
+    .kc-lbl { font-size: 12px; color: var(--ink2); }
+    .kc-delta {
+      display: inline-flex; align-items: center;
+      font-size: 11px; font-weight: 700;
+      padding: 3px 10px; border-radius: 3px;
+      margin-top: 10px; font-family: var(--mono);
+    }
+    .kd-up { background: var(--green-faint); color: var(--green); }
+    .kd-ok { background: var(--blue-faint); color: var(--blue); }
+
+    /* ─── MAIN GRID ─── */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 300px;
+      border-bottom: var(--border);
+    }
+
+    .grid-col { border-right: var(--border); }
+    .grid-col:last-child { border-right: none; }
+
+    .col-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: var(--border);
+      background: var(--bg);
+    }
+    .col-header-title {
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--ink);
+      font-family: var(--mono);
+    }
+    .col-header-tag {
+      font-size: 9px; font-family: var(--mono);
+      color: var(--ink3);
+    }
+
+    /* charts */
+    .chart-area { padding: 22px; }
+    .chart-label { font-size: 13px; font-weight: 600; color: var(--ink); margin-bottom: 16px; }
+
+    .bar-wrap { display: flex; align-items: flex-end; gap: 8px; height: 130px; }
+    .bc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .bf { width: 100%; background: var(--ink); border-radius: 3px 3px 0 0; transition: background .2s; cursor: pointer; }
+    .bf:hover { background: var(--blue); }
+    .bm { font-size: 9px; font-family: var(--mono); color: var(--ink3); }
+
+    .tbar-wrap { display: flex; align-items: flex-end; gap: 8px; height: 130px; }
+    .tc { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .tf { width: 100%; background: var(--lime-dk); border-radius: 3px 3px 0 0; }
+    .tm { font-size: 9px; font-family: var(--mono); color: var(--ink3); }
+    .chart-foot { font-size: 12px; color: var(--green); font-weight: 700; margin-top: 12px; font-family: var(--mono); }
+
+    /* dept list */
+    .dept-list { padding: 0; }
+    .dept-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: var(--border);
+      cursor: pointer; transition: background .12s;
+    }
+    .dept-row:last-child { border-bottom: none; }
+    .dept-row:hover { background: var(--lime); }
+    .dept-row:hover .dr-name { color: var(--ink); }
+    .dr-left { display: flex; align-items: center; gap: 10px; }
+    .dr-icon { font-size: 16px; }
+    .dr-name { font-size: 13px; font-weight: 600; }
+    .dr-sub { font-size: 10px; color: var(--ink3); margin-top: 1px; font-family: var(--mono); }
+    .dr-right { text-align: right; }
+    .dr-val { font-size: 14px; font-weight: 700; font-family: var(--mono); }
+    .dr-badge {
+      font-size: 9px; font-family: var(--mono);
+      background: var(--green-faint); color: var(--green);
+      padding: 1px 6px; margin-top: 2px; display: inline-block;
+      border-radius: 3px; font-weight: 700;
+    }
+
+    /* ─── AI FULL-WIDTH ─── */
+    .ai-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      border-bottom: var(--border);
+    }
+
+    .ai-header-cell {
+      grid-column: span 4;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      border-bottom: var(--border);
+      background: var(--bg);
+    }
+    .aic-title { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-family: var(--mono); }
+    .aic-src { font-size: 9px; color: var(--ink3); font-family: var(--mono); }
+    .aic-live {
+      background: var(--red); color: #fff;
+      font-size: 9px; font-family: var(--mono); font-weight: 700;
+      padding: 3px 10px; letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    .brief-cell {
+      padding: 20px 22px;
+      border-right: var(--border);
+    }
+    .brief-cell:last-child { border-right: none; }
+    .bc-num {
+      font-family: var(--mono); font-size: 9px; color: var(--ink3);
+      margin-bottom: 8px;
+    }
+    .bc-dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; margin-right: 4px; vertical-align: middle;
+    }
+    .bc-text { font-size: 13px; line-height: 1.6; color: var(--ink); }
+    .bc-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; }
+    .bc-time { font-size: 9.5px; font-family: var(--mono); color: var(--ink3); }
+    .bc-tag {
+      font-size: 9px; font-family: var(--mono); font-weight: 700;
+      padding: 2px 8px; border-radius: 3px; text-transform: uppercase;
+    }
+    .bt-crit { background: var(--red-faint); color: var(--red); }
+    .bt-info { background: var(--blue-faint); color: var(--blue); }
+    .bt-ai   { background: var(--yellow-faint); color: var(--yellow); border: 1px solid rgba(245,184,0,0.3); }
+    .bt-up   { background: var(--green-faint); color: var(--green); }
+
+    /* ─── BOTTOM ROW ─── */
+    .bottom-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-bottom: var(--border);
+    }
+    .bottom-cell {
+      padding: 22px 24px;
+      border-right: var(--border);
+    }
+    .bottom-cell:last-child { border-right: none; }
+    .bc-header { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-family: var(--mono); color: var(--ink3); margin-bottom: 16px; }
+
+    .int-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 0; border-bottom: 1px solid var(--rule);
+      font-size: 12.5px;
+    }
+    .int-item:last-child { border-bottom: none; }
+    .int-status {
+      font-family: var(--mono); font-size: 9px; font-weight: 700;
+      padding: 2px 8px; border-radius: 3px;
+    }
+    .is-on   { background: var(--green-faint); color: var(--green); }
+    .is-sync { background: var(--blue-faint); color: var(--blue); }
+    .is-rdy  { background: var(--yellow-faint); color: var(--yellow); border: 1px solid rgba(245,184,0,0.3); }
+
+    .wa-block {
+      background: var(--ink);
+      padding: 20px;
+      height: 100%;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .wa-label { font-family: var(--mono); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 8px; }
+    .wa-title { font-family: var(--serif); font-size: 22px; color: #fff; line-height: 1.2; }
+    .wa-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 6px; font-family: var(--mono); }
+    .wa-btn {
+      display: block; width: 100%;
+      background: var(--lime); color: var(--ink);
+      border: none; font-family: var(--font);
+      font-size: 13px; font-weight: 900;
+      padding: 12px; cursor: pointer;
+      text-transform: uppercase; letter-spacing: 1px;
+      transition: opacity .15s;
+      margin-top: 16px;
+    }
+    .wa-btn:hover { opacity: .85; }
+
+    .notif-block { display: flex; flex-direction: column; gap: 10px; }
+    .notif-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 12px; background: var(--bg);
+      border: 1px solid var(--rule);
+    }
+    .ni-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .ni-text { font-size: 12px; flex: 1; }
+    .ni-resolve {
+      font-size: 10px; font-family: var(--mono); font-weight: 700;
+      color: var(--blue); cursor: pointer; white-space: nowrap;
+    }
+    .resolve-all {
+      display: block; width: 100%;
+      background: none; border: var(--border);
+      font-family: var(--font); font-size: 12px; font-weight: 700;
+      color: var(--ink); padding: 10px; cursor: pointer;
+      text-align: center; margin-top: 6px;
+      transition: all .15s; letter-spacing: 0.5px;
+    }
+    .resolve-all:hover { background: var(--ink); color: #fff; }
+
+    /* ─── FOOTER ─── */
+    .footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 40px;
+      font-family: var(--mono); font-size: 10px; color: var(--ink3);
+      border-top: 1px solid var(--rule);
+    }
+
+    /* ─── FADE IN ─── */
+    @keyframes up { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:none} }
+    .score-strip { animation: up .35s ease .04s both; }
+    .main-grid   { animation: up .35s ease .1s both; }
+    .ai-row      { animation: up .35s ease .18s both; }
+    .bottom-row  { animation: up .35s ease .24s both; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 1100px) {
+      .main-grid { grid-template-columns: 1fr 1fr; }
+      .grid-col:nth-child(3) { grid-column: span 2; border-right: none; border-top: var(--border); }
+      .dept-list { display: grid; grid-template-columns: repeat(3,1fr); }
+      .dept-row { border-right: var(--border); border-bottom: none; }
+    }
+    @media (max-width: 860px) {
+      .score-strip { grid-template-columns: 1fr 1fr; }
+      .score-cell { grid-column: span 2; border-bottom: var(--border); }
+      .ai-row { grid-template-columns: 1fr 1fr; }
+      .ai-header-cell { grid-column: span 2; }
+      .brief-cell:nth-child(4n) { border-right: none; }
+      .brief-cell:nth-child(3) { border-right: var(--border); }
+      .bottom-row { grid-template-columns: 1fr; }
+      .bottom-cell { border-right: none; border-bottom: var(--border); }
+    }
+    @media (max-width: 600px) {
+      .h-nav { display: none; }
+      .title-serif { font-size: 36px; }
+      .score-strip { grid-template-columns: 1fr 1fr; }
+      .score-cell { grid-column: span 2; }
+      .ai-row { grid-template-columns: 1fr; }
+      .ai-header-cell { grid-column: span 1; }
+      .title-row { padding: 24px 20px 18px; }
+      .page { padding: 0; }
+      .footer { padding: 14px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="h-brand">
+    <div class="h-logo">W</div>
+    <div class="h-wordmark">WATCH<em>TOWER</em></div>
+  </div>
+  <nav class="h-nav">
+    <div class="hn-item active">Dashboard</div>
+    <div class="hn-item">Revenue</div>
+    <div class="hn-item">Customers</div>
+    <div class="hn-item">AI Briefings</div>
+    <div class="hn-item">Integrations</div>
+    <div class="hn-item">Settings</div>
+  </nav>
+  <div class="h-right">
+    <div class="h-live"><div class="h-pulse"></div> Live</div>
+    <div class="h-score">⭐ SCORE 78</div>
+    <div class="h-avatar">FP</div>
+  </div>
+</header>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <div class="tick-item">Revenue <span>₹48.2L</span> ▲12%</div>
+    <div class="tick-item">Customers <span>1,284</span> ▲43</div>
+    <div class="tick-item">AI Queries <span>237</span> today</div>
+    <div class="tick-item">Uptime <span>99.94%</span> ✓</div>
+    <div class="tick-item">Pipeline <span>₹1.28Cr</span> ▲23%</div>
+    <div class="tick-item">Headcount <span>187</span> +6</div>
+    <div class="tick-item">CSAT <span>4.7★</span></div>
+    <div class="tick-item">Marketing Reach <span>214K</span> ▲15%</div>
+    <div class="tick-item">Founder Score <span>78/100</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="tick-item">Revenue <span>₹48.2L</span> ▲12%</div>
+    <div class="tick-item">Customers <span>1,284</span> ▲43</div>
+    <div class="tick-item">AI Queries <span>237</span> today</div>
+    <div class="tick-item">Uptime <span>99.94%</span> ✓</div>
+    <div class="tick-item">Pipeline <span>₹1.28Cr</span> ▲23%</div>
+    <div class="tick-item">Headcount <span>187</span> +6</div>
+    <div class="tick-item">CSAT <span>4.7★</span></div>
+    <div class="tick-item">Marketing Reach <span>214K</span> ▲15%</div>
+    <div class="tick-item">Founder Score <span>78/100</span></div>
+  </div>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- TITLE -->
+  <div class="title-row">
+    <div>
+      <div class="title-serif">Founder's <em>WatchTower</em></div>
+      <div class="title-sub">real-time intelligence · live AI insights · all departments</div>
+    </div>
+    <div class="title-meta">
+      <div class="title-date">Monday 04 May 2026</div>
+      <div class="title-issue">Issue #47 · Founder Edition</div>
+    </div>
+  </div>
+
+  <!-- SCORE STRIP -->
+  <div class="score-strip">
+    <div class="score-cell">
+      <div class="sc-label">Founder Score™</div>
+      <div class="sc-num">78</div>
+      <div>
+        <div class="sc-delta">▲ +4 pts this week</div>
+        <div class="sc-sub">All systems stable</div>
+      </div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kc-src">Zoho / Odoo</div>
+      <div class="kc-val">₹48.2L</div>
+      <div class="kc-lbl">Monthly Revenue</div>
+      <div class="kc-delta kd-up">▲ +12% MoM</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kc-src">CRM</div>
+      <div class="kc-val">1,284</div>
+      <div class="kc-lbl">Active Customers</div>
+      <div class="kc-delta kd-up">▲ +43 this month</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kc-src">Internal AI</div>
+      <div class="kc-val">237</div>
+      <div class="kc-lbl">AI Queries Today</div>
+      <div class="kc-delta kd-up">▲ +18% vs avg</div>
+    </div>
+    <div class="kpi-cell">
+      <div class="kc-src">System</div>
+      <div class="kc-val">99.94%</div>
+      <div class="kc-lbl">Uptime SLA</div>
+      <div class="kc-delta kd-ok">✅ On track</div>
+    </div>
+  </div>
+
+  <!-- MAIN GRID: charts + dept -->
+  <div class="main-grid">
+    <div class="grid-col">
+      <div class="col-header">
+        <div class="col-header-title">Revenue Trend</div>
+        <div class="col-header-tag">LAST 6 MONTHS</div>
+      </div>
+      <div class="chart-area">
+        <div class="bar-wrap">
+          <div class="bc"><div class="bf" style="height:45%"></div><div class="bm">Jan</div></div>
+          <div class="bc"><div class="bf" style="height:62%"></div><div class="bm">Feb</div></div>
+          <div class="bc"><div class="bf" style="height:58%"></div><div class="bm">Mar</div></div>
+          <div class="bc"><div class="bf" style="height:80%"></div><div class="bm">Apr</div></div>
+          <div class="bc"><div class="bf" style="height:73%"></div><div class="bm">May</div></div>
+          <div class="bc"><div class="bf" style="height:68%"></div><div class="bm">Jun</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-col">
+      <div class="col-header">
+        <div class="col-header-title">Customer Growth</div>
+        <div class="col-header-tag">YoY</div>
+      </div>
+      <div class="chart-area">
+        <div class="tbar-wrap">
+          <div class="tc"><div class="tf" style="height:55%"></div><div class="tm">Jan</div></div>
+          <div class="tc"><div class="tf" style="height:65%"></div><div class="tm">Feb</div></div>
+          <div class="tc"><div class="tf" style="height:72%"></div><div class="tm">Mar</div></div>
+          <div class="tc"><div class="tf" style="height:68%"></div><div class="tm">Apr</div></div>
+          <div class="tc"><div class="tf" style="height:85%"></div><div class="tm">May</div></div>
+          <div class="tc"><div class="tf" style="height:100%"></div><div class="tm">Jun</div></div>
+        </div>
+        <div class="chart-foot">▲ +16.2% YoY</div>
+      </div>
+    </div>
+
+    <div class="grid-col">
+      <div class="col-header">
+        <div class="col-header-title">Department Health</div>
+        <div class="col-header-tag">ALL DEPTS</div>
+      </div>
+      <div class="dept-list">
+        <div class="dept-row">
+          <div class="dr-left"><div class="dr-icon">💰</div><div><div class="dr-name">Finance</div><div class="dr-sub">Runway 14mo</div></div></div>
+          <div class="dr-right"><div class="dr-val">₹48.2L</div><div class="dr-badge">+8%</div></div>
+        </div>
+        <div class="dept-row">
+          <div class="dr-left"><div class="dr-icon">🤝</div><div><div class="dr-name">Sales / CRM</div><div class="dr-sub">34 at risk</div></div></div>
+          <div class="dr-right"><div class="dr-val">₹1.28Cr</div><div class="dr-badge">+23%</div></div>
+        </div>
+        <div class="dept-row">
+          <div class="dr-left"><div class="dr-icon">💻</div><div><div class="dr-name">IT / Dev</div><div class="dr-sub">Bugs: 12</div></div></div>
+          <div class="dr-right"><div class="dr-val">42pts</div><div class="dr-badge">▲4pts</div></div>
+        </div>
+        <div class="dept-row">
+          <div class="dr-left"><div class="dr-icon">👥</div><div><div class="dr-name">HR / People</div><div class="dr-sub">Attend. 96%</div></div></div>
+          <div class="dr-right"><div class="dr-val">187</div><div class="dr-badge">+6</div></div>
+        </div>
+        <div class="dept-row">
+          <div class="dr-left"><div class="dr-icon">⚙️</div><div><div class="dr-name">Operations</div><div class="dr-sub">SLA 99%</div></div></div>
+          <div class="dr-right"><div class="dr-val">4.7★</div><div class="dr-badge">CSAT</div></div>
+        </div>
+        <div class="dept-row">
+          <div class="dr-left"><div class="dr-icon">📣</div><div><div class="dr-name">Marketing</div><div class="dr-sub">ROI 3.2x</div></div></div>
+          <div class="dr-right"><div class="dr-val">214K</div><div class="dr-badge">▲15%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI BRIEFING ROW -->
+  <div class="ai-row">
+    <div class="ai-header-cell" style="grid-column:span 4;">
+      <div>
+        <div class="aic-title">🤖 AI Morning Briefing</div>
+        <div class="aic-src">sources: Zoho · Jira · Odoo</div>
+      </div>
+      <div class="aic-live">● Live Alert</div>
+    </div>
+    <div class="brief-cell">
+      <div class="bc-num">01 ·</div>
+      <div class="bc-text">📈 Revenue up 34% vs last week — strong enterprise segment growth.</div>
+      <div class="bc-foot"><div class="bc-time">2 min ago</div><div class="bc-tag bt-up">Update</div></div>
+    </div>
+    <div class="brief-cell">
+      <div class="bc-num">02 ·</div>
+      <div class="bc-text">⚠️ <strong>Anomaly:</strong> Cash runway –8% due to two overdue invoices. Action needed.</div>
+      <div class="bc-foot"><div class="bc-time">Just now</div><div class="bc-tag bt-crit">Critical</div></div>
+    </div>
+    <div class="brief-cell">
+      <div class="bc-num">03 ·</div>
+      <div class="bc-text">📊 Zoho CRM: 12 new qualified leads. Conversion at 22% — above target.</div>
+      <div class="bc-foot"><div class="bc-time">1 hour ago</div><div class="bc-tag bt-info">CRM</div></div>
+    </div>
+    <div class="brief-cell">
+      <div class="bc-num">04 ·</div>
+      <div class="bc-text">🎯 "Show me at-risk deals" → 6 deals aging &gt;30 days. Follow-up suggested.</div>
+      <div class="bc-foot"><div class="bc-time">WhatsApp Copilot</div><div class="bc-tag bt-ai">AI</div></div>
+    </div>
+  </div>
+
+  <!-- BOTTOM ROW -->
+  <div class="bottom-row">
+    <div class="bottom-cell">
+      <div class="bc-header">Integrations</div>
+      <div class="int-item"><span>✅ Zoho CRM</span><div class="int-status is-on">Connected</div></div>
+      <div class="int-item"><span>🔄 Jira</span><div class="int-status is-sync">Synced</div></div>
+      <div class="int-item"><span>📦 Odoo ERP</span><div class="int-status is-on">Active</div></div>
+      <div class="int-item"><span>🐙 GitHub</span><div class="int-status is-sync">Synced</div></div>
+      <div class="int-item"><span>💬 WhatsApp</span><div class="int-status is-rdy">Ready</div></div>
+    </div>
+    <div class="bottom-cell" style="padding:0;">
+      <div class="wa-block">
+        <div>
+          <div class="wa-label">WhatsApp Integration</div>
+          <div class="wa-title">Daily Briefing at 9:00 AM</div>
+          <div class="wa-sub">QR code linking active · scheduled</div>
+        </div>
+        <button class="wa-btn">Preview Briefing →</button>
+      </div>
+    </div>
+    <div class="bottom-cell">
+      <div class="bc-header">Notifications</div>
+      <div class="notif-block">
+        <div class="notif-item">
+          <div class="ni-dot" style="background:var(--red);"></div>
+          <div class="ni-text">Cash runway alert — 2 overdue invoices</div>
+          <div class="ni-resolve">Resolve</div>
+        </div>
+        <div class="notif-item">
+          <div class="ni-dot" style="background:var(--yellow);"></div>
+          <div class="ni-text">34 CRM deals at risk — follow up needed</div>
+          <div class="ni-resolve">Resolve</div>
+        </div>
+        <div class="notif-item">
+          <div class="ni-dot" style="background:var(--blue);"></div>
+          <div class="ni-text">WhatsApp integration setup pending</div>
+          <div class="ni-resolve">Resolve</div>
+        </div>
+        <button class="resolve-all">Mark All Resolved</button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /page -->
+
+<footer class="footer">
+  <span>WatchTower v1.0 · RTL & Arabic ready · PWA compliant</span>
+  <span>Last updated 2 mins ago · Issue #47</span>
+</footer>
+
+</body>
+</html>
